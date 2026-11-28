@@ -1,9 +1,0 @@
-pynput
-mss
-requests
-psutil
-pyperclip
-openai
-pillow
-pystray
-python-dotenv
