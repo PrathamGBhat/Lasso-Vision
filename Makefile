@@ -16,8 +16,8 @@ test: $(TARGET)
 
 	### Version & help smoke check
 	ver=$$(./$(TARGET) --version)
-	if [ "$$ver" != "lasso-vision v0.3.0" ]; then
-		echo "FAIL: expected 'lasso-vision v0.3.0', got '$$ver'"
+	if [ "$$ver" != "lasso-vision v1.0.0" ]; then
+		echo "FAIL: expected 'lasso-vision v1.0.0', got '$$ver'"
 		exit 1
 	fi
 	./$(TARGET) --help >/dev/null
@@ -79,7 +79,7 @@ test: $(TARGET)
 		exit 1
 	fi
 
-	echo "PASS: all v0.3.0 tests"
+	echo "PASS: all v1.0.0 tests"
 
 install: $(TARGET)
 	install -Dm755 $(TARGET) $(PREFIX)/$(TARGET)

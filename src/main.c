@@ -9,7 +9,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#define VERSION "v0.3.0"
+#define VERSION "v1.0.0"
 #define DEFAULT_URL "https://gemini.google.com/app"
 #define MAX_PATH_LEN 4096
 #define MAX_URL_LEN 2048
@@ -41,7 +41,7 @@ static int run_command(char *const argv[]){
 }
 
 static int ensure_dir(const char *path) {
-    /* Create directory if it does not already exist */
+    /* Create any directory if it does not already exist */
 
     if (mkdir(path, 0755) == 0 || errno == EEXIST) {
         return 0;
@@ -206,7 +206,7 @@ int main(int argc, char **argv){
     }
 
     // Capture screenshot
-    char *capture_argv[] = {"spectacle", "-r", "-b", "-c", NULL};
+    char *capture_argv[] = {"spectacle", "-r", "-b", "-c", "-n", NULL}; // -c automatically copies screenshot
     if (run_command(capture_argv) != 0) {
         return 0;
     }
