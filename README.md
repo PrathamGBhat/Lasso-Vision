@@ -1,6 +1,6 @@
 # Lasso-Vision
 
-A minimal Fedora + KDE Plasma utility written in C (`0 MB` idle RAM):
+A minimal Fedora + KDE Plasma utility written in C:
 
 > **Hotkey → Region Screenshot (`spectacle`) → Clipboard → Open AI URL (`xdg-open`) → `Ctrl+V`**
 
