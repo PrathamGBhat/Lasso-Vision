@@ -206,8 +206,25 @@ int main(int argc, char **argv){
     }
 
     // Capture screenshot
-    char *capture_argv[] = {"spectacle", "-r", "-b", "-c", "-n", NULL}; // -c automatically copies screenshot
-    if (run_command(capture_argv) != 0) {
+    char tmpdir[] = "/tmp/lasso-vision-XXXXXX";
+    if (!mkdtemp(tmpdir)) {
+        perror("mkdtemp");
+        return 1;
+    }
+
+    char shot_path[MAX_PATH_LEN];
+    snprintf(shot_path, sizeof(shot_path), "%s/shot.png", tmpdir);
+
+    char *capture_argv[] = {"spectacle", "-r", "-b", "-c", "-n", "-o", shot_path, NULL}; // -c automatically copies screenshot
+    int rc = run_command(capture_argv);
+
+    // Only open URL if non empty screenshot
+    struct stat st;
+    int captured = (rc == 0 && stat(shot_path, &st) == 0 && st.st_size > 0);
+    unlink(shot_path);
+    rmdir(tmpdir);
+
+    if (!captured) {
         return 0;
     }
 

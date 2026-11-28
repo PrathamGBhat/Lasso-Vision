@@ -26,7 +26,7 @@ test: $(TARGET)
 	tmp=$$(mktemp -d)
 	trap 'rm -rf "$$tmp"' EXIT
 	export XDG_CONFIG_HOME="$$tmp/cfg"
-	printf '#!/bin/sh\nexit "$${MOCK_CAPTURE_RC:-0}"\n' > "$$tmp/spectacle"
+	printf '#!/bin/sh\nout=""\nwhile [ $$# -gt 0 ]; do\n  if [ "$$1" = "-o" ]; then out="$$2"; shift 2; else shift; fi\ndone\nif [ "$${MOCK_CAPTURE_RC:-0}" -eq 0 ] && [ -n "$$out" ]; then\n  printf "PNG" > "$$out"\nfi\nexit "$${MOCK_EXIT_RC:-0}"\n' > "$$tmp/spectacle"
 	printf '#!/bin/sh\nprintf "%%s\\n" "$$1" > "$$MOCK_OPEN_LOG"\n' > "$$tmp/xdg-open"
 	chmod +x "$$tmp/spectacle" "$$tmp/xdg-open"
 
